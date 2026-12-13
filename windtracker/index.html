@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WindTracker: a family's journeys on one globe</title>
+<meta name="description" content="Android app that records hikes, rides and surf sessions, keeps photos and notes on the trail, and shares them end-to-end encrypted within one family.">
+<meta name="theme-color" content="#bbd3e0">
+<link rel="icon" href="icon.svg">
+<style>
+  @font-face { font-family: "Instrument Serif"; src: url("media/instrument_serif.ttf"); font-display: swap; }
+  :root {
+    --ink: #12171c; --muted: #47515b; --line: #d9d3c5; --ground: #e9e5db; --paper: #fbf9f4; --green: #0c7a5a; --on: #fff;
+    --sky: linear-gradient(#bbd3e0 0, #e6e4da 34rem, #f4e5cd 58rem, var(--ground) 80rem);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #eef1f3; --muted: #a9b3bc; --line: #27303a; --ground: #07090b; --paper: #10141a; --green: #5fd0a5; --on: #04120d; --sky: linear-gradient(#0b2234 0, #081a28 34rem, var(--ground) 70rem); }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--sky) no-repeat var(--ground); color: var(--ink); font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--green); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 80px; }
+  .back { font-size: 15px; color: var(--muted); text-decoration: none; }
+  h1, h2, h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.01em; text-wrap: balance; }
+  h1 { font-size: clamp(46px, 8vw, 84px); line-height: 1; margin: 18px 0 18px; }
+  h2 { font-size: clamp(32px, 4.6vw, 44px); line-height: 1.1; margin: 88px 0 20px; }
+  h3 { font-size: 25px; line-height: 1.2; margin: 0 0 6px; }
+  p { margin: 0 0 14px; max-width: 62ch; }
+  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding-top: 34px; }
+  .hero > div > img { width: 76px; height: 76px; border-radius: 22px; display: block; box-shadow: 0 12px 30px rgba(0, 40, 90, .25); }
+  .lead { font-size: 20px; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; border-radius: 99px; background: var(--green); color: var(--on); font-weight: 600; text-decoration: none; margin: 14px 0 12px; }
+  .btn:hover { filter: brightness(1.08); }
+  .small { font-size: 15px; color: var(--muted); }
+  .shot { display: block; width: 100%; height: auto; border-radius: 34px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(20, 30, 40, .18); }
+  .hero .shot { max-width: 330px; margin: 0 auto; }
+  .strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; padding: 6px 4px 34px; margin: 0 -4px; }
+  figure { margin: 0; scroll-snap-align: start; }
+  figcaption { font-size: 15px; color: var(--muted); margin-top: 14px; }
+  .strip .shot { border-radius: 26px; box-shadow: 0 12px 30px rgba(20, 30, 40, .13); }
+  .rows > div { display: grid; grid-template-columns: 15rem 1fr; gap: 8px 32px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .rows p { margin: 0; }
+  ol { padding-left: 1.3em; max-width: 62ch; } li { margin-bottom: 10px; padding-left: 4px; }
+  code { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  @media (max-width: 760px) { .hero, .rows > div { grid-template-columns: 1fr; } .hero { gap: 40px; } h2 { margin-top: 64px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← windecker</a>
+
+  <section class="hero">
+    <div>
+      <img src="icon.svg" alt="" width="76" height="76">
+      <h1>Every journey of one family, on one globe.</h1>
+      <p class="lead">WindTracker records hikes, rides and days at the sea, keeps the photos and notes where they happened, and shares them with nobody but your family.</p>
+      <a class="btn" href="https://github.com/windeckersoftware/windeckersoftware.github.io/releases/download/windtracker-1.0.0/WindTracker-1.0.0.apk">Download for Android</a>
+      <p class="small">Version 1.0.0, 44 MB, Android 10 and newer. English, Hungarian, German. Free, no account, no advertising.</p>
+    </div>
+    <img class="shot" src="media/globe.jpg" width="780" height="1733" alt="Start page: a satellite globe with a round map picture where journeys were made, and cards of the latest journeys below">
+  </section>
+
+  <h2>What it looks like</h2>
+  <div class="strip" tabindex="0" aria-label="Screenshots">
+    <figure><img class="shot" loading="lazy" src="media/journey.jpg" width="780" height="1733" alt="A journey around Lake Bled on a clean map, with distance, climb, pace and a height profile"><figcaption>A journey with its height profile</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="media/morocco.jpg" width="780" height="1733" alt="Best surf in Morocco tomorrow: four spots with hours, wind direction and level"><figcaption>Where the surf is best tomorrow</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="media/imsouane.jpg" width="780" height="1733" alt="Imsouane at noon: moving waves drawn from the forecast, swell, period, wind, tide and water"><figcaption>Waves that move like the forecast</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="media/coast.jpg" width="780" height="1733" alt="Satellite map of Morocco's Atlantic coast with a point for every surf spot"><figcaption>49 spots from Tangier to Dakhla</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="media/kite.jpg" width="780" height="1733" alt="Kitesurfing at La Ventana: 14 knots side-shore and the kite size that suits"><figcaption>Wind, and the kite that suits it</figcaption></figure>
+  </div>
+
+  <h2>What it does</h2>
+  <div class="rows">
+    <div><h3>Records without gaps</h3><p>The trail goes on with the screen off and stays one line through tunnels and pauses. Heights come from the phone's barometer and a terrain model. Take a photo or write a note on the way and it stays at that spot.</p></div>
+    <div><h3>Maps for outside</h3><p>A clean map, a topographic one, satellite pictures and hiking trails. Save a region before you leave and it works without a signal, heights included.</p></div>
+    <div><h3>Surf and kitesurf</h3><p>Waves, wind, tide, water temperature and daylight for 190 surf and 90 kitesurf spots, and your own. Morocco comes first; any other country can. If you like, a quiet notification tells you when the wind around home is good.</p></div>
+    <div><h3>Past journeys too</h3><p>Bring in GPX files from Komoot, Strava and others, or draw a journey by hand. Everything goes out again as GPX or as one backup file, locked with a password if you want.</p></div>
+    <div><h3>Yours to change</h3><p>Colours, lettering, glass, app icon, units, map layers, which numbers you see and which parts of the app you want at all.</p></div>
+  </div>
+
+  <h2>Who can see your journeys</h2>
+  <p>You. Journeys, photos and notes stay in the app's own storage on your phone. There is no account and no tracking.</p>
+  <p>Up to three people can share theirs through a small server of their own. Everything is encrypted on the phone before it leaves, with AES-256. The key passes from one screen to the other camera and never to the server, which sees only how much was sent and when.</p>
+  <p class="small">What remains visible: map and forecast services see which area and which spots a phone asks for, like with every map app. Sharing needs a family server in your own Cloudflare account; without one the app works fully on one phone.</p>
+
+  <h2 id="install">Install</h2>
+  <ol>
+    <li>Open this page on the phone and tap “Download for Android”.</li>
+    <li>Open the file. Android asks once whether this browser may install apps. Allow it; you can switch it off again afterwards.</li>
+    <li>Open WindTracker and tap Record, or bring in past journeys from the menu.</li>
+  </ol>
+  <p>Android may warn that it doesn't know the developer, because the app isn't in the Play Store. These two lines let you check that you have the real file:</p>
+  <p class="small">SHA-256 of the file<br><code>7e2ee34b67476849cd4afa9bb842615a900dbe48fdadf839f5def8e159376056</code></p>
+  <p class="small">SHA-256 of the signing certificate<br><code>74de1eac20bafc587ca05bcaad74f8e3a34942f86c0a411c40b72e7e5a6d5253</code></p>
+  <p class="small">Surf and kitesurf values are a guide, not a promise. Check the conditions on the spot and never go out alone.</p>
+
+  <footer>The journeys in the pictures are invented. Maps © OpenStreetMap contributors, OpenFreeMap, OpenMapTiles, Mapterhorn, OpenTopoMap, Waymarked Trails, Esri. Forecasts by Open-Meteo.com. Earth: NASA, Esri, Maxar, Earthstar Geographics.</footer>
+</div>
+</body>
+</html>
